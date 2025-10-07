@@ -157,7 +157,7 @@ export function generatePE0(r0: string): string[][] {
   return matrix;
 }
 
-// Genera matriz de clave (sin el último bit de cada byte)
+// Genera matriz de clave (sin el último bit de cada byte - solo para visualización)
 export function generateKeyMatrix(key: string): string[][] {
   const paddedKey = key.padEnd(8, '\0');
   const limited = paddedKey.substring(0, 8);
@@ -165,26 +165,47 @@ export function generateKeyMatrix(key: string): string[][] {
   const matrix: string[][] = [];
   for (let i = 0; i < 8; i++) {
     const binary = charToBinary(limited[i]);
-    // Suprimir el último bit (índice 7)
+    // Suprimir el último bit (índice 7) para la visualización
     matrix.push(binary.substring(0, 7).split(''));
   }
   return matrix;
 }
 
 // Aplica la tabla PC1 a la clave
+// La clave tiene 56 bits (7×8), pero PC1 usa índices del 1 al 64
+// Los índices 57-64 se mapean a los bits 1-8 respectivamente
 export function applyPC1(keyMatrix: string[][]): string[][] {
   const flatKey = keyMatrix.flat().join('');
   const result: string[] = [];
   
-  for (const index of PC1_TABLE) {
-    result.push(flatKey[index - 1]); // Convertir de 1-indexed a 0-indexed
+  console.log('=== APPLY PC1 DEBUG ===');
+  console.log('FlatKey length:', flatKey.length, 'Content:', flatKey);
+  console.log('PC1_TABLE length:', PC1_TABLE.length);
+  
+  for (let i = 0; i < PC1_TABLE.length; i++) {
+    let index = PC1_TABLE[i];
+    
+    // Si el índice es mayor a 56, se mapea circularmente
+    // Bit 57 → Bit 1, Bit 58 → Bit 2, etc.
+    if (index > 56) {
+      index = index - 56;
+    }
+    
+    const bit = flatKey[index - 1]; // Convertir de 1-indexed a 0-indexed
+    console.log(`PC1[${PC1_TABLE[i]}] → KeyBit[${index}] = ${bit}`);
+    result.push(bit);
   }
+  
+  console.log('PC1 result length:', result.length, 'Content:', result.join(''));
   
   // Convertir a matriz de 8x7
   const matrix: string[][] = [];
   for (let i = 0; i < 8; i++) {
-    matrix.push(result.slice(i * 7, (i + 1) * 7));
+    const row = result.slice(i * 7, (i + 1) * 7);
+    console.log(`Row ${i + 1}:`, row.join(''), 'Length:', row.length);
+    matrix.push(row);
   }
+  console.log('=== END PC1 DEBUG ===');
   return matrix;
 }
 

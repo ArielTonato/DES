@@ -149,7 +149,7 @@ export default function DESEncryption() {
 
           {/* Matriz de clave */}
           <section className="result-block">
-            <h3>4. Matriz de Clave (sin último bit)</h3>
+            <h3>4. Matriz de Clave (sin última columna)</h3>
             <table className="binary-matrix">
               <thead>
                 <tr>
@@ -170,22 +170,38 @@ export default function DESEncryption() {
                 ))}
               </tbody>
             </table>
+            <p className="result-info" style={{marginTop: '10px', fontSize: '14px'}}>
+              Total: 56 bits (7 bits × 8 caracteres). Los índices 57-64 de PC1 se mapean a los bits 1-8.
+            </p>
           </section>
 
           {/* PC1 */}
           <section className="result-block">
             <h3>5. Matriz PC1 (Permutación de Clave)</h3>
             <table className="binary-matrix">
+              <thead>
+                <tr>
+                  <th>Fila</th>
+                  {[...Array(7)].map((_, i) => (
+                    <th key={i}>b{i + 1}</th>
+                  ))}
+                </tr>
+              </thead>
               <tbody>
                 {result.pc1.map((row, i) => (
                   <tr key={i}>
+                    <td className="char-label">{i + 1}</td>
                     {row.map((bit, j) => (
-                      <td key={j}>{bit}</td>
+                      <td key={j}>{bit !== undefined ? bit : '?'}</td>
                     ))}
                   </tr>
                 ))}
               </tbody>
             </table>
+            <div className="binary-display">
+              <p><strong>PC1 en línea (56 bits):</strong></p>
+              <code>{result.pc1.flat().join('')}</code>
+            </div>
           </section>
 
           {/* C y D */}
