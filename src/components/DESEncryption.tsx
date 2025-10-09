@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { encrypt, type EncryptionResult } from '../utils/desAlgorithm';
+import { encrypt, getSpecialCharacter, type EncryptionResult } from '../utils/desAlgorithm';
 import './DESEncryption.css';
 
 export default function DESEncryption() {
@@ -303,6 +303,7 @@ export default function DESEncryption() {
                 <div key={i} className="sbox-item">
                   <p><strong>S{i + 1}[{result.rowsAndCols[i].row}][{result.rowsAndCols[i].col}] = {value}</strong></p>
                   <p>Binario: {value.toString(2).padStart(4, '0')}</p>
+                  <p className="special-char">Carácter: <span style={{fontSize: '24px', fontWeight: 'bold'}}>{getSpecialCharacter(value)}</span></p>
                 </div>
               ))}
             </div>
