@@ -149,12 +149,12 @@ export default function DESEncryption() {
 
           {/* Matriz de clave */}
           <section className="result-block">
-            <h3>4. Matriz de Clave (sin última columna)</h3>
+            <h3>4. Matriz de Clave (8 bits completos)</h3>
             <table className="binary-matrix">
               <thead>
                 <tr>
                   <th>Letra</th>
-                  {[...Array(7)].map((_, i) => (
+                  {[...Array(8)].map((_, i) => (
                     <th key={i}>b{i + 1}</th>
                   ))}
                 </tr>
@@ -171,7 +171,7 @@ export default function DESEncryption() {
               </tbody>
             </table>
             <p className="result-info" style={{marginTop: '10px', fontSize: '14px'}}>
-              Total: 56 bits (7 bits × 8 caracteres). Los índices 57-64 de PC1 se mapean a los bits 1-8.
+              Total: 64 bits (8 bits × 8 caracteres). Esta matriz completa se usa para aplicar PC1.
             </p>
           </section>
 
